@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FF4D8D;
+  --color-secondary: #FF85A1;
+  --color-dark-bg: #070B1F;
+  --color-dark-card: #111827;
+}
+
+@layer base {
+  body {
+    background-color: #070B1F;
+    color: #FFFFFF;
+    font-family: 'Outfit', system-ui, sans-serif;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* Premium Custom Utilities */
+.glass-panel {
+  background: rgba(17, 24, 39, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(17, 24, 39, 0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.glass-card-selected {
+  background: rgba(255, 77, 141, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 2px solid #FF4D8D;
+  box-shadow: 0 0 20px rgba(255, 77, 141, 0.25);
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 25px rgba(255, 77, 141, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Hide scrollbars */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Pulse animation for glow effect */
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 8s infinite alternate ease-in-out;
+}
+
+/* Custom styles for calendar styling since we want calendar selector to look premium */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(41%) sepia(87%) saturate(3015%) hue-rotate(320deg) brightness(101%) contrast(101%);
+  cursor: pointer;
+  transform: scale(1.2);
+}
